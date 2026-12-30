@@ -43,9 +43,9 @@ py evals/run_evals.py
 | Layer | Technology |
 |-------|-----------|
 | Frontend | React 19 + Vite + Tailwind CSS |
-| Backend | Python 3.14 + FastAPI |
+| Backend | Python 3.14.10 + FastAPI |
 | Agent framework | LangGraph + LangChain |
-| LLM | Gemini 2.5 Flash |
+| LLM | Gemini 2.5 Flash model ID (Google routes it to Gemini 3.5 Flash-Lite) |
 | Database | SQLite |
 | Validation | Pydantic v2 |
 | RAG | BM25 (`rank-bm25`) |
