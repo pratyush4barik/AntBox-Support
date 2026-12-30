@@ -1,0 +1,31 @@
+# secrets
+.env
+*.env
+
+# python
+__pycache__/
+*.pyc
+.venv/
+.venv*/
+venv/
+*.egg-info/
+
+# build / cache
+frontend/dist/
+frontend/.vite/
+backend/.pytest_cache/
+.pytest_cache/
+*.pyc
+
+# node
+node_modules/
+frontend/dist/
+
+# database
+*.db
+*.db-wal
+*.db-shm
+
+# IDE
+.vscode/
+.idea/

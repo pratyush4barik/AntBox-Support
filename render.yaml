@@ -1,0 +1,34 @@
+services:
+  # ── Backend ───────────────────────────────────────────────────────────────────
+  - type: web
+    name: antbox-backend
+    runtime: python
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: GOOGLE_API_KEY
+        sync: false          # set manually in Render dashboard
+
+  # ── Frontend ──────────────────────────────────────────────────────────────────
+  - type: web
+    name: antbox-frontend
+    runtime: static
+    rootDir: frontend
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    envVars:
+      - key: VITE_API_URL
+        fromService:
+          name: antbox-backend
+          type: web
+          property: host
+          format: https://{host}
+    headers:
+      - path: /*
+        name: Cache-Control
+        value: no-cache
+    routes:
+      - type: rewrite
+        source: /*
+        destination: /index.html
