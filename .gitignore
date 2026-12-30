@@ -8,7 +8,15 @@ __pycache__/
 .venv/
 .venv*/
 venv/
+env/
 *.egg-info/
+
+# env files — never commit secrets
+.env
+*.env
+.env.example
+backend/.env.example
+frontend/.env.example
 
 # build / cache
 frontend/dist/
