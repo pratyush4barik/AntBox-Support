@@ -43,7 +43,7 @@ export function WelcomeScreen({ onSuggestion, onWizard }: Props) {
     <div className="flex flex-col items-center justify-center h-full gap-8 px-4">
       <div className="text-center">
         <div className="w-12 h-12 rounded-2xl bg-accent/20 border border-accent/30 flex items-center justify-center mx-auto mb-4">
-          <span className="text-lg font-bold text-accent">AB</span>
+          <span className="text-lg font-bold text-accent">OS</span>
         </div>
         <h2 className="text-xl font-semibold text-zinc-100">OpsLedger Support</h2>
         <p className="text-sm text-zinc-500 mt-1">How can I help you today?</p>

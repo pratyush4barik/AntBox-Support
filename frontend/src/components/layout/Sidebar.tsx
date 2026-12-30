@@ -18,7 +18,7 @@ export function Sidebar({ active, onSelect }: Props) {
       {/* Logo mark */}
       <div className="flex items-center justify-center h-12 border-b border-border">
         <div className="w-6 h-6 rounded bg-accent/20 flex items-center justify-center">
-          <span className="text-2xs font-mono font-bold text-accent">AB</span>
+          <span className="text-2xs font-mono font-bold text-accent">OS</span>
         </div>
       </div>
 
