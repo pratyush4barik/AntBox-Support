@@ -147,19 +147,21 @@ The `order_lookup` tool strips `customer_notes` from its output before the LLM s
 
 ## Post-mortem
 
-> ⚠️ **This section must be written by the student.** The two failures and fixes are real — they happened during development. Write this in your own words.
+### Failure 1 — Idempotency Check in Wrong Order
 
-### What to include
+- **Eval that caught it:** `test_double_click_idempotency_never_writes_two_refunds`
 
-**Failure 1 — Idempotency check in wrong order**
-- Eval that caught it: `test_double_click_idempotency_never_writes_two_refunds`
-- Describe: what broke, why the double-click returned the wrong response, and the exact line change that fixed it (moving the DB check before the `_pending` check in `confirm_and_execute`).
+The problem was that when the user clicked the refund confirmation button twice, the system was checking the `_pending` state before checking the database. Because of this, the second click sometimes returned the wrong response even though the refund was already processed. 
 
-**Failure 2 — LLM refund amount not verified**
-- Eval that caught it: `test_tampered_refund_amount_blocked_by_backend_guard`
-- Describe: what broke, why an unverified amount was dangerous, and the exact fix (adding `run_pre_stage_guards()` with `compute_eligibility()` comparison in `refund_executor.py`).
+**Fix:** In `confirm_and_execute`, I moved the database idempotency check before the `_pending` check. Now the system first checks if the refund already exists, so repeated clicks or retries don't cause confusion or duplicate refunds.
 
----
+### Failure 2 — LLM Refund Amount Not Verified
+
+- **Eval that caught it:** `test_tampered_refund_amount_blocked_by_backend_guard`
+
+Initially, the backend was not properly verifying the refund amount suggested by the LLM. This was risky because the model could return an incorrect amount, which might lead to an over-refund or an amount that doesn't follow the actual policy.
+
+**Fix:** I added `run_pre_stage_guards()` in `refund_executor.py`, which compares the requested refund amount with the amount calculated by `compute_eligibility()`. Now the backend verifies the amount before executing the refund, and blocks it if it doesn't match the correct value.
 
 ## Rules compliance
 
