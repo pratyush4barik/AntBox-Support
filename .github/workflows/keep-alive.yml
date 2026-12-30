@@ -1,6 +1,10 @@
 name: Keep Render Alive
 
 on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
   schedule:
     - cron: '*/1 * * * *'   # every 14 minutes
 
@@ -9,11 +13,17 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Ping backend
+        env:
+          BACKEND_URL: ${{ secrets.RENDER_BACKEND_URL }}
         run: |
-          curl -s -o /dev/null -w "Backend status: %{http_code}" \
-            ${{ secrets.RENDER_BACKEND_URL }}/health
+          curl --fail --silent --show-error --output /dev/null \
+            --write-out "Backend status: %{http_code}\n" \
+            "$BACKEND_URL/health"
 
       - name: Ping frontend
+        env:
+          FRONTEND_URL: ${{ secrets.RENDER_FRONTEND_URL }}
         run: |
-          curl -s -o /dev/null -w "Frontend status: %{http_code}" \
-            ${{ secrets.RENDER_FRONTEND_URL }}
+          curl --fail --silent --show-error --output /dev/null \
+            --write-out "Frontend status: %{http_code}\n" \
+            "$FRONTEND_URL"
