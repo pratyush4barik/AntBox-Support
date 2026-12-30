@@ -57,8 +57,9 @@ def _get_llm():
     from langchain_google_genai import ChatGoogleGenerativeAI
     _llm = ChatGoogleGenerativeAI(
         model="gemini-2.5-flash",
-        temperature=0,
+        temperature=1,                          # required when thinking_budget=0
         google_api_key=settings.google_api_key,
+        generation_config={"thinking_config": {"thinking_budget": 0}},  # disable thinking — avoids thought_signature error with LangChain tool calls
     )
     return _llm
 
