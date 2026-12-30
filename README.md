@@ -3,7 +3,7 @@
 > Build an AI agent that resolves support tickets, follows the rules, and never refunds the same order twice.
 
 **Live demo:** _[add your Render URL here]_  
-**GitHub:** _[add your repo URL here]_
+**GitHub:** _https://github.com/pratyush4barik/AntBox-Support.git_
 
 ---
 
