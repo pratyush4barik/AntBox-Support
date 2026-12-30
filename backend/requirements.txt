@@ -4,7 +4,7 @@ pydantic==2.10.4
 pydantic-settings==2.7.0
 python-dotenv==1.0.1
 langchain==0.3.14
-langchain-google-genai==2.0.8
+langchain-google-genai>=2.5.0
 langgraph==0.2.60
 rank-bm25==0.2.2
 httpx==0.28.1
