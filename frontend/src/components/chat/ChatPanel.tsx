@@ -155,7 +155,7 @@ export function ChatPanel({
               onKeyDown={(e) => {
                 if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); submit() }
               }}
-              placeholder="Message AntBox…"
+              placeholder="Message OpsLedger…"
               disabled={loading}
               className="flex-1 bg-transparent text-sm text-zinc-100 placeholder-zinc-500 resize-none focus:outline-none disabled:opacity-50 max-h-40 leading-relaxed"
             />
@@ -174,7 +174,7 @@ export function ChatPanel({
           </div>
           </div>
           <p className="text-center text-[11px] text-zinc-600 mt-2">
-            AntBox can make mistakes. Verify refund amounts before confirming.
+            OpsLedger can make mistakes. Verify refund amounts before confirming.
           </p>
         </div>
       )}

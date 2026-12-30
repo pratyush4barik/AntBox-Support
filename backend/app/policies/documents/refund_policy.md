@@ -8,7 +8,7 @@
 
 ## 1. Scope
 
-This policy applies to all purchases made through AntBox's e-commerce platform by customers of any account tier. It governs refund eligibility, processing timelines, and monetary adjustments.
+This policy applies to all purchases made through OpsLedger's e-commerce platform by customers of any account tier. It governs refund eligibility, processing timelines, and monetary adjustments.
 
 ---
 

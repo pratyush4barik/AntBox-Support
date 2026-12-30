@@ -1,8 +1,8 @@
 from pathlib import Path
 from pydantic_settings import BaseSettings
 
-# Look for .env in backend/ first, then fall back to repo root (antbox/)
-_ROOT_ENV = Path(__file__).parent.parent.parent / ".env"  # antbox/.env
+# Look for .env in backend/ first, then fall back to the repository root.
+_ROOT_ENV = Path(__file__).parent.parent.parent / ".env"
 
 
 class Settings(BaseSettings):

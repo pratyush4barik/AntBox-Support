@@ -9,7 +9,7 @@
 
 ### 1.1 Standard Warranty
 
-All products sold through AntBox carry a **12-month manufacturer's warranty** from the date of delivery covering manufacturing defects and hardware failures under normal use.
+All products sold through OpsLedger carry a **12-month manufacturer's warranty** from the date of delivery covering manufacturing defects and hardware failures under normal use.
 
 ### 1.2 Extended Warranty
 

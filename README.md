@@ -1,4 +1,4 @@
-# AntBox — AI Support Agent
+# OpsLedger — AI Support Agent
 
 > Build an AI agent that resolves support tickets, follows the rules, and never refunds the same order twice.
 
@@ -9,7 +9,7 @@
 
 ## What it does
 
-AntBox is a multi-turn AI support agent for an e-commerce operations team. It answers policy questions with inline citations, processes refunds with human approval, handles backend failures gracefully, and refuses prompt injection attempts.
+OpsLedger is a multi-turn AI support agent for an e-commerce operations team. It answers policy questions with inline citations, processes refunds with human approval, handles backend failures gracefully, and refuses prompt injection attempts.
 
 - **Policy RAG** — BM25 retrieval over 11 policy documents. Every claim cites the source inline.
 - **Rules in code** — refund windows, tier exemptions, and restocking fees are computed in Python, never by the LLM.
@@ -61,7 +61,7 @@ py evals/run_evals.py
 ```bash
 # 1. Clone
 git clone <your-repo-url>
-cd antbox
+cd opsledger
 
 # 2. Backend
 cd backend
@@ -97,7 +97,7 @@ The database seeds automatically on first boot — no manual step needed.
 ## Project structure
 
 ```
-antbox/
+opsledger/
 ├── backend/
 │   ├── app/
 │   │   ├── agent/          # LangGraph agent + system prompt

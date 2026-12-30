@@ -109,7 +109,7 @@
 
 /* ── driver.js dark theme ───────────────────────────────────────────────────── */
 
-.driver-popover.antbox-tour {
+.driver-popover.opsledger-tour {
   background-color: #18181b !important;
   border: 1px solid #3f3f46 !important;
   border-radius: 12px !important;
@@ -119,32 +119,32 @@
   max-width: 340px;
 }
 
-.driver-popover.antbox-tour .driver-popover-title {
+.driver-popover.opsledger-tour .driver-popover-title {
   font-size: 14px !important;
   font-weight: 600 !important;
   color: #fafafa !important;
   margin-bottom: 6px !important;
 }
 
-.driver-popover.antbox-tour .driver-popover-description {
+.driver-popover.opsledger-tour .driver-popover-description {
   font-size: 13px !important;
   line-height: 1.6 !important;
   color: #a1a1aa !important;
 }
 
-.driver-popover.antbox-tour .driver-popover-description strong {
+.driver-popover.opsledger-tour .driver-popover-description strong {
   color: #fafafa;
   font-weight: 600;
 }
 
-.driver-popover.antbox-tour .driver-popover-footer {
+.driver-popover.opsledger-tour .driver-popover-footer {
   margin-top: 14px !important;
   gap: 8px !important;
 }
 
-.driver-popover.antbox-tour .driver-popover-prev-btn,
-.driver-popover.antbox-tour .driver-popover-next-btn,
-.driver-popover.antbox-tour .driver-popover-done-btn {
+.driver-popover.opsledger-tour .driver-popover-prev-btn,
+.driver-popover.opsledger-tour .driver-popover-next-btn,
+.driver-popover.opsledger-tour .driver-popover-done-btn {
   border-radius: 8px !important;
   font-size: 12px !important;
   font-weight: 500 !important;
@@ -154,23 +154,23 @@
   transition: opacity 0.15s !important;
 }
 
-.driver-popover.antbox-tour .driver-popover-prev-btn {
+.driver-popover.opsledger-tour .driver-popover-prev-btn {
   background: #27272a !important;
   color: #a1a1aa !important;
 }
 
-.driver-popover.antbox-tour .driver-popover-next-btn,
-.driver-popover.antbox-tour .driver-popover-done-btn {
+.driver-popover.opsledger-tour .driver-popover-next-btn,
+.driver-popover.opsledger-tour .driver-popover-done-btn {
   background: #f97316 !important;
   color: #fff !important;
 }
 
-.driver-popover.antbox-tour .driver-popover-next-btn:hover,
-.driver-popover.antbox-tour .driver-popover-done-btn:hover { opacity: 0.85 !important; }
+.driver-popover.opsledger-tour .driver-popover-next-btn:hover,
+.driver-popover.opsledger-tour .driver-popover-done-btn:hover { opacity: 0.85 !important; }
 
-.driver-popover.antbox-tour .driver-popover-close-btn { color: #71717a !important; font-size: 16px !important; }
-.driver-popover.antbox-tour .driver-popover-progress-text { color: #71717a !important; font-size: 11px !important; }
-.driver-popover.antbox-tour .driver-popover-arrow-side-left.driver-popover-arrow   { border-right-color:  #3f3f46 !important; }
-.driver-popover.antbox-tour .driver-popover-arrow-side-right.driver-popover-arrow  { border-left-color:   #3f3f46 !important; }
-.driver-popover.antbox-tour .driver-popover-arrow-side-top.driver-popover-arrow    { border-bottom-color: #3f3f46 !important; }
-.driver-popover.antbox-tour .driver-popover-arrow-side-bottom.driver-popover-arrow { border-top-color:    #3f3f46 !important; }
+.driver-popover.opsledger-tour .driver-popover-close-btn { color: #71717a !important; font-size: 16px !important; }
+.driver-popover.opsledger-tour .driver-popover-progress-text { color: #71717a !important; font-size: 11px !important; }
+.driver-popover.opsledger-tour .driver-popover-arrow-side-left.driver-popover-arrow   { border-right-color:  #3f3f46 !important; }
+.driver-popover.opsledger-tour .driver-popover-arrow-side-right.driver-popover-arrow  { border-left-color:   #3f3f46 !important; }
+.driver-popover.opsledger-tour .driver-popover-arrow-side-top.driver-popover-arrow    { border-bottom-color: #3f3f46 !important; }
+.driver-popover.opsledger-tour .driver-popover-arrow-side-bottom.driver-popover-arrow { border-top-color:    #3f3f46 !important; }

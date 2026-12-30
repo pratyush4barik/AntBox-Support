@@ -1,6 +1,6 @@
 #!/usr/bin/env python
 """
-AntBox Eval Runner — one-command evaluation suite.
+OpsLedger Eval Runner — one-command evaluation suite.
 
 Usage (from backend/ directory):
     py evals/run_evals.py
@@ -61,7 +61,7 @@ def run_group(label: str, filename: str) -> tuple[int, int, list[str]]:
 def main() -> int:
     print()
     print("=" * WIDTH)
-    print("  AntBox Eval Suite")
+    print("  OpsLedger Eval Suite")
     print("=" * WIDTH)
 
     total_passed = total_failed = 0

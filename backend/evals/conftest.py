@@ -1,5 +1,5 @@
 """
-Shared pytest configuration for the AntBox eval suite.
+Shared pytest configuration for the OpsLedger eval suite.
 Adds backend/ to sys.path so `from app.xxx import yyy` resolves.
 """
 import sys

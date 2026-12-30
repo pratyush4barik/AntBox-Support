@@ -26,7 +26,7 @@ export function TopBar({ chaosMode, onChaosToggle, backendStatus, onTour }: Prop
     <header className="flex items-center justify-between px-4 h-12 border-b border-border bg-surface shrink-0">
       <div className="flex items-center gap-3">
         <div className="flex items-center gap-2">
-          <span className="text-sm font-semibold tracking-tight text-text-primary">AntBox</span>
+          <span className="text-sm font-semibold tracking-tight text-text-primary">OpsLedger</span>
           <span className="text-2xs font-mono px-1.5 py-0.5 rounded bg-overlay text-text-muted border border-border">
             v0.1
           </span>

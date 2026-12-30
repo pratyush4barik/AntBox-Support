@@ -27,9 +27,9 @@ Customers cancel through the support portal by selecting the order and clicking 
 
 ---
 
-## 3. Cancellation by AntBox
+## 3. Cancellation by OpsLedger
 
-AntBox may cancel an order and issue a full refund if:
+OpsLedger may cancel an order and issue a full refund if:
 - The item is out of stock and no equivalent substitute is available.
 - Fraud or payment verification fails.
 - The order violates export control regulations.

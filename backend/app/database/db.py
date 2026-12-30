@@ -1,10 +1,37 @@
 import sqlite3
 from pathlib import Path
 
-DB_PATH = Path(__file__).parent.parent.parent / "antbox.db"
+DB_DIR = Path(__file__).parent.parent.parent
+DB_PATH = DB_DIR / "opsledger.db"
+LEGACY_DB_PATH = DB_DIR / "antbox.db"
+_legacy_migration_checked = False
+
+
+def _migrate_legacy_database() -> None:
+    """Copy an existing AntBox database once, without replacing live OpsLedger data."""
+    global _legacy_migration_checked
+    if _legacy_migration_checked or not LEGACY_DB_PATH.exists():
+        return
+
+    target = sqlite3.connect(str(DB_PATH))
+    try:
+        existing_tables = target.execute(
+            "SELECT COUNT(*) FROM sqlite_master "
+            "WHERE type = 'table' AND name NOT LIKE 'sqlite_%'"
+        ).fetchone()[0]
+        if existing_tables == 0:
+            source = sqlite3.connect(str(LEGACY_DB_PATH))
+            try:
+                source.backup(target)
+            finally:
+                source.close()
+    finally:
+        target.close()
+    _legacy_migration_checked = True
 
 
 def get_conn() -> sqlite3.Connection:
+    _migrate_legacy_database()
     conn = sqlite3.connect(str(DB_PATH))
     conn.row_factory = sqlite3.Row
     conn.execute("PRAGMA journal_mode=WAL")

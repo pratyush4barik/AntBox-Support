@@ -7,7 +7,7 @@
 
 ## 1. Purpose
 
-Certain countries and regions have consumer protection laws that grant rights exceeding AntBox's standard policies. This document lists those overrides.
+Certain countries and regions have consumer protection laws that grant rights exceeding OpsLedger's standard policies. This document lists those overrides.
 
 ---
 
@@ -37,7 +37,7 @@ UK customers have a **30-day right to reject** a faulty product for a full refun
 
 ### 4.1 Consumer Protection Act 2019
 
-Indian customers may escalate unresolved disputes to the District Consumer Forum. AntBox must respond to forum notices within 15 business days.
+Indian customers may escalate unresolved disputes to the District Consumer Forum. OpsLedger must respond to forum notices within 15 business days.
 
 ### 4.2 Shipping Timelines
 

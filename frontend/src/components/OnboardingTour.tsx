@@ -2,7 +2,8 @@ import { useEffect } from 'react'
 import { driver } from 'driver.js'
 import 'driver.js/dist/driver.css'
 
-const STORAGE_KEY = 'antbox_tour_v1'
+const STORAGE_KEY = 'opsledger_tour_v1'
+const LEGACY_STORAGE_KEY = 'antbox_tour_v1'
 
 export function startTour() {
   const driverObj = driver({
@@ -15,7 +16,7 @@ export function startTour() {
     smoothScroll: true,
     overlayColor: '#000',
     overlayOpacity: 0.75,
-    popoverClass: 'antbox-tour',
+    popoverClass: 'opsledger-tour',
     onDestroyStarted: () => {
       localStorage.setItem(STORAGE_KEY, '1')
       driverObj.destroy()
@@ -23,7 +24,7 @@ export function startTour() {
     steps: [
       {
         popover: {
-          title: '👋 Welcome to AntBox',
+          title: '👋 Welcome to OpsLedger',
           description:
             'Your AI-powered e-commerce support agent. It resolves refunds, looks up orders, and enforces policies — all with citations. Let\'s take a quick tour.',
           side: 'over' as 'top',
@@ -98,7 +99,10 @@ export function startTour() {
 /** Mounts automatically on first visit. Reads from localStorage to skip on return visits. */
 export function OnboardingTour() {
   useEffect(() => {
-    if (localStorage.getItem(STORAGE_KEY)) return
+    if (localStorage.getItem(STORAGE_KEY) || localStorage.getItem(LEGACY_STORAGE_KEY)) {
+      localStorage.setItem(STORAGE_KEY, '1')
+      return
+    }
 
     // Small delay so the page renders before the tour starts
     const t = setTimeout(() => startTour(), 900)

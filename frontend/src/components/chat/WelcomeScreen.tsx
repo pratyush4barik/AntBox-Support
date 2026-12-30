@@ -45,7 +45,7 @@ export function WelcomeScreen({ onSuggestion, onWizard }: Props) {
         <div className="w-12 h-12 rounded-2xl bg-accent/20 border border-accent/30 flex items-center justify-center mx-auto mb-4">
           <span className="text-lg font-bold text-accent">AB</span>
         </div>
-        <h2 className="text-xl font-semibold text-zinc-100">AntBox Support</h2>
+        <h2 className="text-xl font-semibold text-zinc-100">OpsLedger Support</h2>
         <p className="text-sm text-zinc-500 mt-1">How can I help you today?</p>
       </div>
 

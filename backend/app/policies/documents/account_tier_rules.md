@@ -7,7 +7,7 @@
 
 ## 1. Tier Definitions
 
-AntBox offers three account tiers: Standard, Premium, and Enterprise. Tier is assigned at account creation and can be upgraded by contacting support.
+OpsLedger offers three account tiers: Standard, Premium, and Enterprise. Tier is assigned at account creation and can be upgraded by contacting support.
 
 | Tier | Monthly Spend Threshold | Support SLA |
 |---|---|---|

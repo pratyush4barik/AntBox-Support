@@ -29,13 +29,13 @@ Customers submit return requests via the support portal with:
 
 ### 2.1 Prepaid Label
 
-AntBox provides a prepaid return shipping label for:
+OpsLedger provides a prepaid return shipping label for:
 - Defective items.
 - Wrong items shipped.
 
 ### 2.2 Customer-Paid Return
 
-The customer pays return shipping for change-of-mind returns. Shipping cost is not reimbursed unless the original error was AntBox's.
+The customer pays return shipping for change-of-mind returns. Shipping cost is not reimbursed unless the original error was OpsLedger's.
 
 ---
 
