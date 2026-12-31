@@ -1,5 +1,5 @@
 import { useRef, useEffect, useState } from 'react'
-import { ArrowUp, Headphones } from 'lucide-react'
+import { ArrowUp, Headphones, RefreshCw } from 'lucide-react'
 import { cn } from '../../lib/cn'
 import { MessageBubble, type Message } from './MessageBubble'
 import { WelcomeScreen } from './WelcomeScreen'
@@ -11,6 +11,7 @@ import type { PendingAction } from '../ui/ApprovalModal'
 interface Props {
   messages: Message[]
   loading: boolean
+  loadingMessage?: string | null
   pending: PendingAction | null
   chaosMode: boolean
   onSend: (text: string) => void
@@ -22,7 +23,7 @@ interface Props {
 type WizardPreset = 'defective' | undefined
 
 export function ChatPanel({
-  messages, loading, pending, chaosMode, onSend, onConfirm, onCancel, onOpenPolicy,
+  messages, loading, loadingMessage, pending, chaosMode, onSend, onConfirm, onCancel, onOpenPolicy,
 }: Props) {
   const [input, setInput] = useState('')
   const [wizard, setWizard] = useState<{ open: boolean; preset?: WizardPreset }>({ open: false })
@@ -101,7 +102,21 @@ export function ChatPanel({
             )}
 
             {/* Loading indicator */}
-            {loading && (
+            {loading && loadingMessage ? (
+              <div className="flex gap-3 px-4" role="status" aria-live="polite">
+                <div className="shrink-0 w-7 h-7 rounded-full bg-accent/20 border border-accent/30 flex items-center justify-center mt-0.5">
+                  <RefreshCw size={13} className="text-accent animate-spin" />
+                </div>
+                <div className="flex items-center gap-2 mt-1.5">
+                  <span className="text-sm text-zinc-300">{loadingMessage}</span>
+                  <span className="flex gap-1" aria-hidden="true">
+                    <span className="w-1 h-1 bg-accent rounded-full animate-pulse" />
+                    <span className="w-1 h-1 bg-accent rounded-full animate-pulse [animation-delay:150ms]" />
+                    <span className="w-1 h-1 bg-accent rounded-full animate-pulse [animation-delay:300ms]" />
+                  </span>
+                </div>
+              </div>
+            ) : loading && (
               <div className="flex gap-3 px-4">
                 <div className="shrink-0 w-7 h-7 rounded-full bg-accent/20 border border-accent/30 flex items-center justify-center mt-0.5">
                   <Headphones size={13} className="text-accent" />

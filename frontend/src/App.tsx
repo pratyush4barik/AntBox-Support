@@ -18,7 +18,7 @@ export default function App() {
   const [policyDocId, setPolicyDocId] = useState<string | null>(null)
 
   const backendStatus = useHealth()
-  const { messages, loading, pending, send, confirm, cancelPending } = useChat(chaosMode)
+  const { messages, loading, loadingMessage, pending, send, confirm, cancelPending } = useChat(chaosMode)
   const { orders, loading: ordersLoading, refresh } = useOrders()
 
   async function handleSend(text: string) {
@@ -57,6 +57,7 @@ export default function App() {
                 <ChatPanel
                   messages={messages}
                   loading={loading}
+                  loadingMessage={loadingMessage}
                   pending={pending}
                   chaosMode={chaosMode}
                   onSend={handleSend}

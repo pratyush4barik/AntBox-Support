@@ -13,6 +13,7 @@ interface ChatResponse {
 export function useChat(chaosMode: boolean) {
   const [messages, setMessages] = useState<Message[]>([])
   const [loading, setLoading] = useState(false)
+  const [loadingMessage, setLoadingMessage] = useState<string | null>(null)
   const [pending, setPending] = useState<PendingAction | null>(null)
   const [sessionId] = useState(() => crypto.randomUUID())
 
@@ -49,8 +50,20 @@ export function useChat(chaosMode: boolean) {
   }, [sessionId, chaosMode])
 
   const confirm = useCallback(async (key: string) => {
+    const isChaos503 = chaosMode && pending?.label.includes('ORD-CHAOS-503')
+    const isChaosTimeout = chaosMode && pending?.label.includes('ORD-CHAOS-TIMEOUT')
     setPending(null)
     setLoading(true)
+    setLoadingMessage(isChaos503 ? 'Connecting to refund service…' : isChaosTimeout ? 'Processing refund…' : null)
+    const retryTimers = isChaos503
+      ? [
+          window.setTimeout(() => setLoadingMessage('Service unavailable — retrying (1/3)…'), 180),
+          window.setTimeout(() => setLoadingMessage('Retrying connection (2/3)…'), 480),
+          window.setTimeout(() => setLoadingMessage('Reconnecting to refund service…'), 900),
+        ]
+      : isChaosTimeout
+        ? [window.setTimeout(() => setLoadingMessage('Request timed out — restoring shipment…'), 180)]
+        : []
     try {
       const res = await post<ChatResponse>('/api/chat/confirm', {
         session_id: sessionId,
@@ -72,9 +85,11 @@ export function useChat(chaosMode: boolean) {
         { id: crypto.randomUUID(), role: 'assistant', content: String(err), error: true },
       ])
     } finally {
+      retryTimers.forEach(window.clearTimeout)
+      setLoadingMessage(null)
       setLoading(false)
     }
-  }, [sessionId, chaosMode])
+  }, [sessionId, chaosMode, pending])
 
-  return { messages, loading, pending, send, confirm, cancelPending: () => setPending(null) }
+  return { messages, loading, loadingMessage, pending, send, confirm, cancelPending: () => setPending(null) }
 }
