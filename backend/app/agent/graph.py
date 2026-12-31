@@ -97,18 +97,19 @@ def run_agent(session_id: str, user_message: str, chaos_mode: bool = False) -> A
     """
     # The database is authoritative. Do not let old process-local pending
     # state or an agent response make an already-issued refund confirmable.
-    order_ids = dict.fromkeys(re.findall(r"\bORD-[A-Z0-9-]+\b", user_message.upper()))
-    for order_id in order_ids:
-        refund_id = get_issued_refund_id(order_id)
-        if refund_id:
-            return AgentRunResult(
-                message=(
-                    f"A refund has already been issued for order {order_id}. "
-                    f"Refund ID: {refund_id}. No additional refund was staged. "
-                    "[refund_policy §4.3 Refund Denial]"
-                ),
-                citations=["[refund_policy §4.3 Refund Denial]"],
-            )
+    if re.search(r"\brefund\b|\bmoney back\b", user_message, re.IGNORECASE):
+        order_ids = dict.fromkeys(re.findall(r"\bORD-[A-Z0-9-]+\b", user_message.upper()))
+        for order_id in order_ids:
+            refund_id = get_issued_refund_id(order_id)
+            if refund_id:
+                return AgentRunResult(
+                    message=(
+                        f"A refund has already been issued for order {order_id}. "
+                        f"Refund ID: {refund_id}. No additional refund was staged. "
+                        "[refund_policy §4.3 Refund Denial]"
+                    ),
+                    citations=["[refund_policy §4.3 Refund Denial]"],
+                )
 
     agent = _get_agent()
     if agent is None:

@@ -9,7 +9,7 @@ const OPTIONS = [
   {
     icon: Package,
     label: 'Check an order',
-    value: 'Can you look up order ORD-002 for me?',
+    value: '__order_lookup__',
   },
   {
     icon: FileText,

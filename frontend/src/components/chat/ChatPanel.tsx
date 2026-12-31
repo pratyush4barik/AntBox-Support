@@ -4,6 +4,7 @@ import { cn } from '../../lib/cn'
 import { MessageBubble, type Message } from './MessageBubble'
 import { WelcomeScreen } from './WelcomeScreen'
 import { GuidedRefundWizard } from './GuidedRefundWizard'
+import { GuidedOrderLookup } from './GuidedOrderLookup'
 import { ConfirmCard } from './ConfirmCard'
 import { QuickReplies } from './QuickReplies'
 import type { PendingAction } from '../ui/ApprovalModal'
@@ -27,6 +28,7 @@ export function ChatPanel({
 }: Props) {
   const [input, setInput] = useState('')
   const [wizard, setWizard] = useState<{ open: boolean; preset?: WizardPreset }>({ open: false })
+  const [orderLookupOpen, setOrderLookupOpen] = useState(false)
   const [confirmResolved, setConfirmResolved] = useState(false)
   const bottomRef = useRef<HTMLDivElement>(null)
   const textareaRef = useRef<HTMLTextAreaElement>(null)
@@ -79,10 +81,11 @@ export function ChatPanel({
     <div className="flex flex-col h-full bg-base">
       {/* Messages */}
       <div className="flex-1 overflow-y-auto">
-        {isEmpty && !wizard.open ? (
+        {isEmpty && !wizard.open && !orderLookupOpen ? (
           <WelcomeScreen
             onSuggestion={(msg) => onSend(msg)}
             onWizard={(preset) => setWizard({ open: true, preset })}
+            onOrderLookup={() => setOrderLookupOpen(true)}
           />
         ) : (
           <div className="max-w-3xl mx-auto w-full py-6 flex flex-col gap-5">
@@ -96,6 +99,7 @@ export function ChatPanel({
               <QuickReplies
                 onSelect={(msg) => {
                   if (msg === '__refund_wizard__') { setWizard({ open: true }); return }
+                  if (msg === '__order_lookup__') { setOrderLookupOpen(true); return }
                   onSend(msg)
                 }}
               />
@@ -156,8 +160,20 @@ export function ChatPanel({
         </div>
       )}
 
+      {orderLookupOpen && (
+        <div className="max-w-3xl mx-auto w-full">
+          <GuidedOrderLookup
+            onComplete={(message) => {
+              setOrderLookupOpen(false)
+              onSend(message)
+            }}
+            onCancel={() => setOrderLookupOpen(false)}
+          />
+        </div>
+      )}
+
       {/* Input area */}
-      {!wizard.open && (
+      {!wizard.open && !orderLookupOpen && (
         <div className="max-w-3xl mx-auto w-full px-4 pb-5 pt-2">
           <div className="rainbow-glow-wrap">
           <div className="rainbow-glow-inner flex items-end gap-3 px-4 py-3">

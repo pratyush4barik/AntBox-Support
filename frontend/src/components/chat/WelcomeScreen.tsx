@@ -11,7 +11,7 @@ const SUGGESTIONS = [
     icon: Package,
     title: 'Check order status',
     sub: 'Track your delivery',
-    action: 'What is the status of my order ORD-001?' as const,
+    action: 'order_lookup' as const,
   },
   {
     icon: FileText,
@@ -30,12 +30,14 @@ const SUGGESTIONS = [
 interface Props {
   onSuggestion: (action: string) => void
   onWizard: (preset?: 'defective') => void
+  onOrderLookup: () => void
 }
 
-export function WelcomeScreen({ onSuggestion, onWizard }: Props) {
+export function WelcomeScreen({ onSuggestion, onWizard, onOrderLookup }: Props) {
   function handle(action: string) {
     if (action === 'refund_wizard') { onWizard(); return }
     if (action === 'defective_wizard') { onWizard('defective'); return }
+    if (action === 'order_lookup') { onOrderLookup(); return }
     onSuggestion(action)
   }
 
