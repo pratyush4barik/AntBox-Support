@@ -283,6 +283,19 @@ def get_pending(session_id: str) -> PendingRefund | None:
     return _pending.get(session_id)
 
 
+def get_issued_refund_id(order_id: str) -> str | None:
+    """Return the issued refund ID for an order, if one exists."""
+    conn = get_conn()
+    try:
+        row = conn.execute(
+            "SELECT refund_id FROM refunds WHERE order_id = ? AND status = 'issued' LIMIT 1",
+            (order_id,),
+        ).fetchone()
+        return row["refund_id"] if row else None
+    finally:
+        conn.close()
+
+
 def cancel_pending(session_id: str) -> None:
     _pending.pop(session_id, None)
 

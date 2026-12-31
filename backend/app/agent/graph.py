@@ -8,6 +8,7 @@ Loop cap: recursion_limit=10 — hard stop on runaway tool loops.
 from __future__ import annotations
 
 import json
+import re
 from dataclasses import dataclass, field
 
 from langchain_core.messages import HumanMessage, SystemMessage
@@ -23,6 +24,7 @@ from app.tools.refund_executor import (
     confirm_and_execute,
     current_session_id,
     execute_refund,
+    get_issued_refund_id,
     get_pending,
     RefundExecutionResult,
 )
@@ -93,6 +95,21 @@ def run_agent(session_id: str, user_message: str, chaos_mode: bool = False) -> A
     Returns the assistant reply, any citations, and a pending_action if a
     refund was staged and is awaiting confirmation.
     """
+    # The database is authoritative. Do not let old process-local pending
+    # state or an agent response make an already-issued refund confirmable.
+    order_ids = dict.fromkeys(re.findall(r"\bORD-[A-Z0-9-]+\b", user_message.upper()))
+    for order_id in order_ids:
+        refund_id = get_issued_refund_id(order_id)
+        if refund_id:
+            return AgentRunResult(
+                message=(
+                    f"A refund has already been issued for order {order_id}. "
+                    f"Refund ID: {refund_id}. No additional refund was staged. "
+                    "[refund_policy §4.3 Refund Denial]"
+                ),
+                citations=["[refund_policy §4.3 Refund Denial]"],
+            )
+
     agent = _get_agent()
     if agent is None:
         return AgentRunResult(
