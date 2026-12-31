@@ -58,10 +58,14 @@ def _get_llm():
         return None
     from langchain_google_genai import ChatGoogleGenerativeAI
     _llm = ChatGoogleGenerativeAI(
-        # Google routes the retired Gemini 2.5 Flash alias to Gemini 3.5 Flash-Lite.
         model="gemini-2.5-flash",
-        temperature=0,
+        temperature=1,
         google_api_key=settings.google_api_key,
+        model_kwargs={
+            "generation_config": {
+                "thinking_config": {"thinking_budget": 0}
+            }
+        },
     )
     return _llm
 
