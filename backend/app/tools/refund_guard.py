@@ -38,6 +38,10 @@ def run_pre_stage_guards(order_id: str, claimed_amount: float) -> GuardResult:
     Fast-fail: returns the first guard that fails.
     """
     for guard in (
+        # Check the database before eligibility or staging so an already
+        # issued refund is rejected even when this process has stale pending
+        # state from an earlier request.
+        lambda: _guard_no_duplicate(order_id),
         lambda: _guard_amount_verified(order_id, claimed_amount),
         lambda: _guard_escalation_check(claimed_amount),
         lambda: _guard_fraud_flag(order_id),

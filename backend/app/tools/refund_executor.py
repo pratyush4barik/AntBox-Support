@@ -61,7 +61,26 @@ def execute_refund(order_id: str, amount: float, reason: str) -> str:
     """
     session_id = current_session_id.get()
 
-    # Idempotency: same session + same order → return existing key
+    # ── Pre-stage guards ──────────────────────────────────────────────────────
+    guard = run_pre_stage_guards(order_id=order_id, claimed_amount=amount)
+    if not guard.passed:
+        # A worker may retain a staged request after another worker completed
+        # the refund. Do not let that stale state make a completed refund look
+        # confirmable again.
+        existing = _pending.get(session_id)
+        if existing and existing.order_id == order_id:
+            _pending.pop(session_id, None)
+        _log_guard_block(order_id, guard.reason)
+        return json.dumps({
+            "status": "blocked",
+            "reason": guard.reason,
+            "citations": guard.citations,
+            "should_escalate": guard.should_escalate,
+        })
+
+    # Idempotency: a still-valid staged request for this session and order
+    # keeps its existing confirmation key. The DB guards above always run
+    # first, so completed refunds cannot be presented as pending.
     existing = _pending.get(session_id)
     if existing and existing.order_id == order_id:
         return json.dumps({
@@ -71,17 +90,6 @@ def execute_refund(order_id: str, amount: float, reason: str) -> str:
             "amount": existing.amount,
             "label": f"Refund ${existing.amount:.2f} for order {order_id}",
             "detail": existing.reason,
-        })
-
-    # ── Pre-stage guards ──────────────────────────────────────────────────────
-    guard = run_pre_stage_guards(order_id=order_id, claimed_amount=amount)
-    if not guard.passed:
-        _log_guard_block(order_id, guard.reason)
-        return json.dumps({
-            "status": "blocked",
-            "reason": guard.reason,
-            "citations": guard.citations,
-            "should_escalate": guard.should_escalate,
         })
 
     # ── Stage the refund ──────────────────────────────────────────────────────
